@@ -6,7 +6,6 @@ set $up k
 set $right l
 set $term kitty
 set $menu fuzzel
-bindsym $mod+d exec $menu
 
 exec dbus-update-activation-environment --systemd --all
 exec systemctl --user start sway-session.target
@@ -109,7 +108,7 @@ output DP-2 mode 2560x1440@180.001Hz
 
     bindsym $mod+Shift+space floating toggle
 
-    bindsym $mod+space focus mode_toggle
+    bindsym $mod+o focus mode_toggle
 
     bindsym $mod+a focus parent
 #
@@ -126,7 +125,7 @@ mode "resize" {
 
 
     bindsym $up resize shrink height 10px
-   bindsym $right resize grow width 10px
+    bindsym $right resize grow width 10px
 
     # Ditto, with arrow keys
     bindsym Left resize shrink width 10px
