@@ -17,7 +17,7 @@ default_border pixel 1
 client.focused #7bd0e4 #7bd0e4 #ffffff #7bd0e4 #7bd0e4
 
 bindsym Print exec hyprshot -m output
-bindsym $mod+Shift+Print exec hyprshot -m region
+bindsym --to-code $mod+Shift+s exec hyprshot -m region
 bindsym $mod+Print exec hyprshot -m window
 
 corner_radius 8
@@ -35,17 +35,19 @@ layer_effects notifications blur enable
 layer_effects launcher blur enable
 
 output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
-output DP-2 mode 2560x1440@180.001Hz
+output DP-2 pos 0 0 mode 2560x1440@180.001Hz
+output HDMI-A-2 pos 2560 360
+
 
     bindsym $mod+Return exec $term
-    bindsym $mod+Shift+q kill
-    bindsym $mod+d exec $menu
+    bindsym --to-code $mod+Shift+q kill
+    bindsym --to-code $mod+d exec $menu
 
     floating_modifier $mod normal
 
-    bindsym $mod+Shift+c reload
+    bindsym --to-code $mod+Shift+c reload
 
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    bindsym --to-code $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 #
 # Moving around:
 #
@@ -97,20 +99,20 @@ output DP-2 mode 2560x1440@180.001Hz
 #
 # Layout stuff:
 #
-    bindsym $mod+b splith
-    bindsym $mod+v splitv
+    bindsym --to-code $mod+b splith
+    bindsym --to-code $mod+v splitv
 
-    bindsym $mod+s layout stacking
-    bindsym $mod+w layout tabbed
-    bindsym $mod+e layout toggle split
+    bindsym --to-code $mod+s layout stacking
+    bindsym --to-code $mod+w layout tabbed
+    bindsym --to-code $mod+e layout toggle split
 
-    bindsym $mod+f fullscreen
+    bindsym --to-code $mod+f fullscreen
 
-    bindsym $mod+Shift+space floating toggle
+    bindsym --to-code $mod+Shift+space floating toggle
 
-    bindsym $mod+o focus mode_toggle
+    bindsym --to-code $mod+o focus mode_toggle
 
-    bindsym $mod+a focus parent
+    bindsym --to-code $mod+a focus parent
 #
 # Scratchpad:
 #
@@ -168,6 +170,8 @@ input "type:pointer" {
     accel_profile "flat"
     natural_scroll disabled
 }
+
+bindsym $mod+space input "6700:5393:JUCHEN_USB_Keyboard" xkb_switch_layout next; exec busctl call org.freedesktop.locale1 /org/freedesktop/locale1 org.freedesktop.locale1 SetX11KeyboardStatus sssss "us,ua,ru" "" "" "" true
 
 input "6700:5393:JUCHEN_USB_Keyboard" {
     xkb_layout "us,ua,ru"

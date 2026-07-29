@@ -3,6 +3,8 @@ export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH:~/.local/distrobox/b
 export ZSH="$HOME/.oh-my-zsh"
 export VSCODE="~/Downloads/git/visual-studio-code-bin/src/VSCode-linux-x64/bin/code"
 
+alias copy="wl-copy"
+alias copyfile='f() { wl-copy -t text/uri-list "file://$(realpath "$1")"; }; f'
 
 alias code="$VSCODE"
 alias devbox="distrobox enter udev"
