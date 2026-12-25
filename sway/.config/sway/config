@@ -54,7 +54,7 @@ bindsym --to-code $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit 
 #
 # Moving around:
 #
-    bindsym $mod+Tab exec ~/.config/sway/scripts/scratchpad-menu.sh
+    bindsym $mod+tab exec ~/.config/sway/scripts/sway-ws.py fuzzel-menu
 
     # Move your focus around
     bindsym $mod+$left focus left
@@ -114,6 +114,7 @@ bindsym --to-code $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit 
     bindsym --to-code $mod+o focus mode_toggle
     bindsym --to-code $mod+a focus parent
 
+    for_window [app_id="org.telegram.desktop" title="Media viewer"] floating enable, resize set width 60ppt height 90ppt, move position center 
 
 #
 # Scratchpad:
