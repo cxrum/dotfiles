@@ -29,13 +29,17 @@ ZSH_THEME_GIT_PROMPT_SUFFIX=" "
 ZSH_THEME_GIT_PROMPT_DIRTY=""
 ZSH_THEME_GIT_PROMPT_CLEAN=""
 
+ZSH_THEME_VIRTUALENV_PREFIX="("
+ZSH_THEME_VIRTUALENV_SUFFIX=")"
+
 local user_color='blue'
 test $UID -eq 0 && user_color='red'
 
-PROMPT='%(?..%{$fg_bold[red]%}exit %?%{$reset_color%})
-%{$fg[cyan]%}$(get_os_prompt)%{$reset_color%}$(get_container_name)'\
-'%{$fg_bold[green]%}@%n%{$reset_color%}'\
-'%{$fg[$user_color]%}%~%{$reset_color%}'\
-'%(!.#.$) '
-
-PROMPT2='%{$fg[red]%}\ %{$reset_color%}'
+PROMPT='%(?..%{$fg_bold[red]%}exit %?%{$reset_color%} )'
+PROMPT+=$'\n'
+PROMPT+='$(virtualenv_prompt_info)'
+PROMPT+='%{$fg[cyan]%}$(get_os_prompt)%{$reset_color%}'
+PROMPT+='$(get_container_name)'
+PROMPT+='%{$fg_bold[green]%}@%n%{$reset_color%}'
+PROMPT+='%{$fg[$user_color]%}%~%{$reset_color%}'
+PROMPT+='%(!.#.$) '
