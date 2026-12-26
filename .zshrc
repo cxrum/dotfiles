@@ -3,7 +3,6 @@ export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH:~/.local/distrobox/b
 export ZSH="$HOME/.oh-my-zsh"
 export VSCODE="/usr/share/code/bin/code"
 
-export XDG_CURRENT_DESKTOP=COSMIC
 export QT_QPA_PLATFORM=wayland
 export QT_QPA_PLATFORMTHEME=xdgdesktopportal
 

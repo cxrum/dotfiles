@@ -129,10 +129,10 @@ bindsym --to-code $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit 
 # Resizing containers:
 #
 mode "resize" { 
-    bindsym $left resize shrink width 1ppt
-    bindsym $down resize grow height 1ppt
-    bindsym $up resize shrink height 1ppt
-    bindsym $right resize grow width 1ppt
+    bindsym $left resize shrink width 5ppt
+    bindsym $down resize grow height 5ppt
+    bindsym $up resize shrink height 5ppt
+    bindsym $right resize grow width 5ppt
 
     # Percent resizing
     bindsym 1 resize set width 15ppt
@@ -145,10 +145,10 @@ mode "resize" {
     bindsym 8 resize set width 80ppt
 
     # Ditto, with arrow keys
-    bindsym Left resize shrink width 1ppt
-    bindsym Down resize grow height 1ppt
-    bindsym Up resize shrink height 1ppt
-    bindsym Right resize grow width 1ppt
+    bindsym Left resize shrink width 5ppt
+    bindsym Down resize grow height 5ppt
+    bindsym Up resize shrink height 5ppt
+    bindsym Right resize grow width 5ppt
 
     # Return to default mode
     bindsym Return mode "default", border pixel $border_size, opacity set 1
